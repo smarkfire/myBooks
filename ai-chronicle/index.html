@@ -3,8 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI 编年史 · The AI Chronicle</title>
-<meta name="description" content="一部关于人工智能、大语言模型与智能体的编年史：从 1943 年的第一个神经元到 2026 年的智能体与 AI 编码时代。">
+<title>彬哥说 · AI 编年史</title>
+<meta name="description" content="彬哥说 · 一部关于人工智能、大语言模型与智能体的编年史：从 1943 年的第一个神经元到 2026 年的智能体时代。">
+<link rel="icon" href="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0f1c'/%3E%3Crect x='4' y='4' width='56' height='56' rx='12' fill='none' stroke='%2322d3ee' stroke-width='2' opacity='.7'/%3E%3Ctext x='32' y='45' font-size='34' font-weight='900' text-anchor='middle' fill='%2322d3ee' font-family='sans-serif'%3E%E5%BD%AC%3C/text%3E%3C/svg%3E">
 <style>
 :root{
   --bg:#05070d;
@@ -60,8 +61,12 @@ section{padding:88px 0;position:relative}
 /* ---------- topbar ---------- */
 .topbar{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(5,7,13,.72);border-bottom:1px solid var(--line)}
 .topbar-in{display:flex;align-items:center;justify-content:space-between;height:62px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:16px;letter-spacing:.02em}
-.logo .dot{width:11px;height:11px;border-radius:50%;background:linear-gradient(135deg,var(--cyan),var(--violet));box-shadow:0 0 14px var(--cyan)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand-badge{display:block;filter:drop-shadow(0 0 8px rgba(34,211,238,.45))}
+.brand-txt{display:flex;flex-direction:column;line-height:1.25}
+.brand-name{font-size:17px;font-weight:900;letter-spacing:.04em;background:linear-gradient(92deg,var(--cyan) 10%,var(--blue) 55%,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand-name .say{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;margin-left:7px;padding:0 5px;border-radius:8px;background:linear-gradient(135deg,rgba(34,211,238,.16),rgba(168,85,247,.16));border:1px solid rgba(34,211,238,.55);-webkit-text-fill-color:var(--cyan);font-size:13.5px;transform:translateY(-1px)}
+.brand-tag{font-size:11.5px;color:var(--dim);letter-spacing:.08em}
 .top-actions{display:flex;align-items:center;gap:12px}
 .lang-switch{display:inline-flex;align-items:center;gap:2px;background:var(--panel2);border:1px solid var(--line2);border-radius:999px;padding:3px}
 .lang-seg{border:none;background:transparent;color:var(--muted);font-size:12.5px;font-weight:600;font-family:inherit;padding:5px 12px;border-radius:999px;cursor:pointer;transition:.18s;line-height:1.2}
@@ -120,24 +125,27 @@ section{padding:88px 0;position:relative}
 .tl-node:hover .yr{color:var(--text)}
 .tl-hint{font-size:12.5px;color:var(--dim);margin:0 0 14px;letter-spacing:.02em}
 
-/* detail panel */
-.detail{display:grid;grid-template-columns:1fr 300px;gap:22px;background:linear-gradient(180deg,rgba(79,124,255,.07),rgba(168,85,247,.05));border:1px solid var(--line2);border-radius:20px;padding:30px;min-height:220px}
-.detail .d-year{font-size:13px;color:var(--cyan);font-weight:700;letter-spacing:.12em;margin-bottom:8px}
-.detail .d-title{font-size:clamp(20px,3vw,28px);font-weight:800;margin-bottom:18px;letter-spacing:-.01em}
-.d-fields{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.d-field{background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:12px;padding:14px}
-.d-field .k{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;margin-bottom:6px}
-.d-field .v{font-size:13.5px;color:var(--muted);line-height:1.6}
-.k-q{color:var(--pink)} .k-t{color:var(--cyan)} .k-i{color:var(--green)}
-.d-visual-wrap{display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center}
-.d-visual{display:flex;align-items:center;justify-content:center;width:100%;min-height:210px;border:1px solid var(--line);border-radius:14px;background:radial-gradient(circle at 50% 40%,rgba(34,211,238,.10),rgba(0,0,0,.18));padding:18px;position:relative;overflow:hidden}
-.d-visual svg{width:150px;height:150px}
-.d-cap{font-size:12px;color:var(--dim);letter-spacing:.06em}
-.d-links{margin-top:18px;border-top:1px solid var(--line);padding-top:16px}
-.d-links-h{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--dim);margin-bottom:11px}
-.d-links-list{display:flex;flex-wrap:wrap;gap:9px}
-.d-link{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:500;color:var(--text);background:rgba(0,0,0,.24);border:1px solid var(--line2);border-radius:9px;padding:7px 13px;transition:.18s}
-.d-link:hover{border-color:var(--cyan);color:var(--cyan);box-shadow:var(--glow);transform:translateY(-1px)}
+/* popover bubble */
+.pop{position:fixed;z-index:130;width:min(360px,calc(100vw - 20px));background:rgba(10,15,28,.97);backdrop-filter:blur(14px);border:1px solid var(--line2);border-radius:18px;padding:16px;box-shadow:0 30px 90px rgba(0,0,0,.65),0 0 0 1px rgba(34,211,238,.10)}
+.pop.show{animation:popIn .22s cubic-bezier(.34,1.4,.5,1)}
+@keyframes popIn{from{opacity:0;transform:translateY(8px) scale(.94)}to{opacity:1;transform:none}}
+.pop::after{content:"";position:absolute;top:-6px;left:var(--ax,40px);width:12px;height:12px;background:inherit;border-left:1px solid var(--line2);border-top:1px solid var(--line2);transform:rotate(45deg)}
+.pop.below::after{top:auto;bottom:-6px;border:none;border-right:1px solid var(--line2);border-bottom:1px solid var(--line2)}
+.pop-close{position:absolute;top:10px;right:12px;cursor:pointer;color:var(--dim);font-size:17px;line-height:1;background:none;border:none;font-family:inherit}
+.pop-close:hover{color:var(--text)}
+.pop-poster{position:relative;height:118px;border-radius:12px;border:1px solid var(--line);background:radial-gradient(140px 90px at 30% 20%,rgba(34,211,238,.22),transparent),linear-gradient(135deg,rgba(79,124,255,.16),rgba(168,85,247,.14));display:flex;align-items:center;justify-content:center;overflow:hidden}
+.pop-poster svg{width:84px;height:84px}
+.pop-year-mark{position:absolute;right:12px;bottom:4px;font-size:36px;font-weight:900;letter-spacing:-.03em;color:rgba(232,238,251,.10)}
+.pop-title{font-size:17px;font-weight:800;margin:12px 0 4px;letter-spacing:-.01em}
+.pop-desc{font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:12px}
+.pop-reads-h{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--dim);margin-bottom:9px}
+.pop-link{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:rgba(0,0,0,.22);margin-bottom:8px;transition:.18s}
+.pop-link:last-child{margin-bottom:0}
+.pop-link:hover{border-color:var(--cyan);box-shadow:var(--glow);transform:translateX(2px)}
+.pl-main{flex:1;min-width:0}
+.pl-t{display:block;font-size:13.5px;font-weight:600;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pl-h{display:block;font-size:11px;color:var(--dim);margin-top:2px}
+.pl-arrow{flex:0 0 auto;color:var(--cyan);opacity:.7}
 .d-link svg{width:13px;height:13px;opacity:.55}
 
 /* ---------- vertical timeline ---------- */
@@ -214,7 +222,18 @@ footer .row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
 <header class="topbar">
   <div class="wrap topbar-in">
-    <div class="logo"><span class="dot"></span><span>AI 编年史 <span style="color:var(--dim);font-weight:500">/ The AI Chronicle</span></span></div>
+    <a class="brand" href="#hero" aria-label="彬哥说 · AI 编年史">
+      <svg class="brand-badge" viewBox="0 0 40 40" width="34" height="34" aria-hidden="true">
+        <defs><linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#a855f7"/></linearGradient></defs>
+        <rect x="2" y="2" width="36" height="36" rx="11" fill="rgba(255,255,255,.05)" stroke="url(#bg1)" stroke-width="1.8"/>
+        <text x="20" y="27" text-anchor="middle" font-size="19" font-weight="900" fill="url(#bg1)" font-family="inherit">彬</text>
+        <circle cx="31.5" cy="9.5" r="3" fill="#22d3ee"/>
+      </svg>
+      <span class="brand-txt">
+        <b class="brand-name">彬哥<span class="say">说</span></b>
+        <span class="brand-tag" data-i18n="brand_tag">AI 编年史</span>
+      </span>
+    </a>
     <div class="top-actions">
       <nav class="nav-links" style="margin-right:4px">
         <a href="#theme-ai" data-i18n="nav_ai">AI 发展史</a>
@@ -233,15 +252,15 @@ footer .row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <div class="wrap">
     <div class="hero-badge"><span style="color:var(--cyan)">◆</span> <span data-i18n="hero_badge">一部跨越 80 年的人工智能编年史</span></div>
     <h1 class="hero-title" data-i18n="hero_title">人工智能<br><span class="grad">编年史</span></h1>
-    <p class="hero-sub" data-i18n="hero_sub">从 1943 年的第一个人工神经元，到 2026 年的智能体与 AI 编码时代——<b>什么时间、为了解决什么问题、出现了什么技术、带来了什么影响</b>，一条时间轴讲清楚。</p>
+    <p class="hero-sub" data-i18n="hero_sub">从 1943 年的第一个人工神经元，到 2026 年的智能体时代——<b>什么时间、为了解决什么问题、出现了什么技术、带来了什么影响</b>，一条时间轴讲清楚。</p>
     <div class="hero-cta">
       <a class="btn btn-primary" href="#theme-ai"><span data-i18n="cta_start">开始探索</span> →</a>
     </div>
     <div class="stats">
       <div class="stat"><div class="num grad" data-count="80">0</div><div class="lbl" data-i18n="stat_years">跨越年份</div></div>
       <div class="stat"><div class="num grad" data-count="1956">0</div><div class="lbl" data-i18n="stat_birth">AI 诞生年</div></div>
-      <div class="stat"><div class="num grad" data-count="3">0</div><div class="lbl" data-i18n="stat_waves">三次技术浪潮</div></div>
-      <div class="stat"><div class="num grad" data-count="2">0</div><div class="lbl" data-i18n="stat_winters">两次 AI 寒冬</div></div>
+      <div class="stat"><div class="num grad" data-count="2017">0</div><div class="lbl" data-i18n="stat_llm">大模型起点</div></div>
+      <div class="stat"><div class="num grad" data-count="2025">0</div><div class="lbl" data-i18n="stat_agent">智能体元年</div></div>
     </div>
   </div>
 </section>
@@ -265,7 +284,7 @@ footer .row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
         <div class="glow" style="background:var(--green)"></div>
         <div class="ic" style="color:var(--green)">🤖</div>
         <h3 data-i18n="theme3_name">智能体 Agent</h3>
-        <p data-i18n="theme3_desc">2023–2026 · 技术、应用、政策，以及 AI 编码工具的成熟之路</p>
+        <p data-i18n="theme3_desc">2023–2026 · 技术、应用、实施与政策的全景</p>
       </div>
     </div>
   </div>
@@ -282,7 +301,6 @@ footer .row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <div class="h-track" id="aiTrack"></div>
     </div>
     <div class="tl-hint" data-i18n="tl_hint"></div>
-    <div class="detail" id="aiDetail"></div>
 
     <div class="chart-box reveal">
       <div class="cb-title" data-i18n="chart1_title">突破密度 · 每个年代的关键里程碑数量</div>
@@ -306,7 +324,6 @@ footer .row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <div class="h-track" id="llmTrack"></div>
     </div>
     <div class="tl-hint" data-i18n="tl_hint"></div>
-    <div class="detail" id="llmDetail"></div>
 
     <div class="grid2">
       <div class="chart-box reveal">
@@ -337,19 +354,15 @@ footer .row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <div class="wrap">
     <span class="sec-tag">03 · <span data-i18n="theme3_tag">智能体 Agent</span></span>
     <h2 class="sec-title" data-i18n="theme3_title">智能体：AI 从「会聊」走向「会干」</h2>
-    <p class="sec-sub" data-i18n="theme3_sub">如果说大模型是「大脑」，智能体就是给大脑装上「手脚」——规划、调用工具、读写记忆、协作分工。尤其是最近两年，AI 编码工具让智能体从演示走向了真实生产力。</p>
+    <p class="sec-sub" data-i18n="theme3_sub">如果说大模型是「大脑」，智能体就是给大脑装上「手脚」——规划、调用工具、读写记忆、协作分工。最近两年，智能体从演示走向了真实生产力。</p>
 
     <div class="h-timeline">
       <div class="h-track" id="agentTrack"></div>
     </div>
     <div class="tl-hint" data-i18n="tl_hint"></div>
-    <div class="detail" id="agentDetail"></div>
 
     <h3 class="h3" style="margin-top:40px" data-i18n="agent_tech_title">核心技术栈</h3>
     <div class="list-2" id="agentTech"></div>
-
-    <h3 class="h3" style="margin-top:36px" data-i18n="coding_title">AI 编码工具 · 成熟之路（重点）</h3>
-    <div class="tbl-wrap" id="codingTable"></div>
 
     <h3 class="h3" style="margin-top:36px" data-i18n="policy_title">政策与治理</h3>
     <div class="list-2" id="policyList"></div>
@@ -372,7 +385,18 @@ footer .row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <div class="wrap">
     <div class="row">
       <div>
-        <div class="logo" style="margin-bottom:10px"><span class="dot"></span><span>AI 编年史 · The AI Chronicle</span></div>
+        <a class="brand" href="#hero" style="margin-bottom:10px" aria-label="彬哥说 · AI 编年史">
+          <svg class="brand-badge" viewBox="0 0 40 40" width="30" height="30" aria-hidden="true">
+            <defs><linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#a855f7"/></linearGradient></defs>
+            <rect x="2" y="2" width="36" height="36" rx="11" fill="rgba(255,255,255,.05)" stroke="url(#bg2)" stroke-width="1.8"/>
+            <text x="20" y="27" text-anchor="middle" font-size="19" font-weight="900" fill="url(#bg2)" font-family="inherit">彬</text>
+            <circle cx="31.5" cy="9.5" r="3" fill="#22d3ee"/>
+          </svg>
+          <span class="brand-txt">
+            <b class="brand-name">彬哥<span class="say">说</span></b>
+            <span class="brand-tag" data-i18n="brand_tag">AI 编年史</span>
+          </span>
+        </a>
         <p data-i18n="foot_desc">以「问题 → 技术 → 影响」的叙事，梳理人工智能、大语言模型与智能体的发展脉络。</p>
       </div>
       <div>
@@ -382,9 +406,18 @@ footer .row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
         </p>
       </div>
     </div>
-    <p style="margin-top:24px;color:var(--dim)" data-i18n="foot_copy">内容为科普性质整理，具体参数与时间以官方发布为准。</p>
+    <p style="margin-top:24px;color:var(--dim)" data-i18n="foot_copy">© 彬哥说 · 内容为科普性质整理，具体参数与时间以官方发布为准。</p>
   </div>
 </footer>
+
+<div id="pop" class="pop" hidden>
+  <button class="pop-close" onclick="closePop()" aria-label="关闭 Close">×</button>
+  <div class="pop-poster" id="popPoster"></div>
+  <div class="pop-title" id="popTitle"></div>
+  <div class="pop-desc" id="popDesc"></div>
+  <div class="pop-reads-h" id="popReadsH"></div>
+  <div id="popLinks"></div>
+</div>
 
 <script>
 /* ============================================================
@@ -396,19 +429,21 @@ const I18N = {
   nav_agent:{zh:"智能体",en:"Agents"},
   hero_badge:{zh:"一部跨越 80 年的人工智能编年史",en:"An 80-year chronicle of artificial intelligence"},
   hero_title:{zh:"人工智能<br><span class='grad'>编年史</span>",en:"The AI<br><span class='grad'>Chronicle</span>"},
-  hero_sub:{zh:"从 1943 年的第一个人工神经元，到 2026 年的智能体与 AI 编码时代——<b>什么时间、为了解决什么问题、出现了什么技术、带来了什么影响</b>，一条时间轴讲清楚。",en:"From the first artificial neuron in 1943 to the age of agents and AI coding in 2026 — <b>when, what problem, which technology, and what impact</b>, all on one timeline."},
+  brand_tag:{zh:"AI 编年史",en:"The AI Chronicle"},
+  hero_sub:{zh:"从 1943 年的第一个人工神经元，到 2026 年的智能体时代——<b>什么时间、为了解决什么问题、出现了什么技术、带来了什么影响</b>，一条时间轴讲清楚。",en:"From the first artificial neuron in 1943 to the age of agents in 2026 — <b>when, what problem, which technology, and what impact</b>, all on one timeline."},
   cta_start:{zh:"开始探索",en:"Start exploring"},
   stat_years:{zh:"跨越年份",en:"Years covered"},
   stat_birth:{zh:"AI 诞生年",en:"AI was born"},
-  stat_waves:{zh:"三次技术浪潮",en:"Three AI waves"},
-  stat_winters:{zh:"两次 AI 寒冬",en:"Two AI winters"},
-  tl_hint:{zh:"▲ 点击时间轴上的任意节点，查看代表图与延伸阅读",en:"▲ Click any node on the timeline for the visual & further reading"},
+  stat_llm:{zh:"大模型起点",en:"The LLM era began"},
+  stat_agent:{zh:"智能体元年",en:"The agent era"},
+  tl_hint:{zh:"▲ 点击时间轴上的任意节点，查看代表图与代表文章",en:"▲ Click any node for its visual & signature reads"},
+  pop_reads:{zh:"代表文章 · 点击跳转原文",en:"Signature reads · click to open"},
   theme1_name:{zh:"人工智能发展史",en:"History of AI"},
   theme1_desc:{zh:"1943–2026 · 从神经元到深度学习，历经两次寒冬与三次浪潮",en:"1943–2026 · From neurons to deep learning, two winters and three waves"},
   theme2_name:{zh:"大语言模型",en:"Large Language Models"},
   theme2_desc:{zh:"2017–2026 · 从 Transformer 到推理模型，能力跃迁与谱系图谱",en:"2017–2026 · From Transformer to reasoning models"},
   theme3_name:{zh:"智能体 Agent",en:"AI Agents"},
-  theme3_desc:{zh:"2023–2026 · 技术、应用、政策，以及 AI 编码工具的成熟之路",en:"2023–2026 · Tech, apps, policy, and the rise of AI coding tools"},
+  theme3_desc:{zh:"2023–2026 · 技术、应用、实施与政策的全景",en:"2023–2026 · Tech, applications, deployment, and policy"},
   theme1_tag:{zh:"人工智能发展史",en:"History of AI"},
   theme2_tag:{zh:"大语言模型",en:"Large Language Models"},
   theme3_tag:{zh:"智能体 Agent",en:"AI Agents"},
@@ -428,9 +463,8 @@ const I18N = {
   tree_note:{zh:"所有当代大模型几乎都从 Transformer 这棵「同源之树」上长出来，分为 GPT 系、BERT 系、LLaMA 系、中国开源系、多模态与推理等分支。",en:"Nearly all modern LLMs descend from the Transformer, branching into the GPT, BERT, LLaMA, Chinese open-source, multimodal, and reasoning families."},
   theme2_full:{zh:"大模型发展时间轴",en:"LLM timeline"},
   theme3_title:{zh:"智能体：AI 从「会聊」走向「会干」",en:"Agents: from talking to doing"},
-  theme3_sub:{zh:"如果说大模型是「大脑」，智能体就是给大脑装上「手脚」——规划、调用工具、读写记忆、协作分工。尤其是最近两年，AI 编码工具让智能体从演示走向了真实生产力。",en:"If the LLM is the brain, agents give it hands and feet — planning, tool use, memory, and collaboration. In the last two years, AI coding tools turned agents from demos into real productivity."},
+  theme3_sub:{zh:"如果说大模型是「大脑」，智能体就是给大脑装上「手脚」——规划、调用工具、读写记忆、协作分工。最近两年，智能体从演示走向了真实生产力。",en:"If the LLM is the brain, agents give it hands and feet — planning, tool use, memory, and collaboration. In the last two years, agents moved from demos to real productivity."},
   agent_tech_title:{zh:"核心技术栈",en:"Core technology stack"},
-  coding_title:{zh:"AI 编码工具 · 成熟之路（重点）",en:"AI coding tools · the road to maturity (focus)"},
   policy_title:{zh:"政策与治理",en:"Policy & governance"},
   apply_title:{zh:"应用与实施",en:"Applications & deployment"},
   glossary_title:{zh:"核心概念，一句话看懂",en:"Core concepts in one line"},
@@ -489,7 +523,7 @@ const AI = [
  {y:2022,c:"chat", q:{zh:"如何让大模型「会聊天、会听话、会帮忙」？",en:"How to make LLMs chat, follow instructions, and help?"}, t:{zh:"ChatGPT 问世",en:"ChatGPT launches"}, i:{zh:"OpenAI 结合 RLHF 推出对话式 GPT，2 个月破亿用户。",en:"OpenAI's RLHF chatbot hit 100M users in two months."}},
  {y:2023,c:"scale", q:{zh:"通用 AI 如何走向多模态与可商用？",en:"How does general AI go multimodal and commercial?"}, t:{zh:"大模型爆发元年",en:"The year LLMs exploded"}, i:{zh:"GPT-4 多模态，开源模型百花齐放，Agent 概念兴起。",en:"GPT-4 went multimodal; open models bloomed; agents emerged."}},
  {y:2024,c:"generation", q:{zh:"AI 如何「看见、听懂、推理」？",en:"How can AI see, hear, and reason?"}, t:{zh:"多模态与推理",en:"Multimodality & reasoning"}, i:{zh:"GPT-4o、Claude 3、o1 推理模型、文生视频 Sora 成为焦点。",en:"GPT-4o, Claude 3, o1 reasoning, and Sora took center stage."}},
- {y:2025,c:"agent", q:{zh:"AI 如何从「聊天」走向「干活」？",en:"How does AI move from chatting to doing?"}, t:{zh:"智能体与 AI 编码时代",en:"The agent & AI-coding era"}, i:{zh:"Agent、MCP 协议与 AI 编码工具（Claude Code 等）走向成熟。",en:"Agents, MCP, and AI coding tools like Claude Code matured."}},
+ {y:2025,c:"agent", q:{zh:"AI 如何从「聊天」走向「干活」？",en:"How does AI move from chatting to doing?"}, t:{zh:"智能体走向成熟",en:"Agents come of age"}, i:{zh:"Agent 与 MCP 协议走向成熟，智能体成为主流应用形态。",en:"Agents and the MCP protocol matured into mainstream applications."}},
  {y:2026,c:"agent", q:{zh:"下一步：AI 如何融入物理世界与真实工作流？",en:"What's next: AI entering the physical world and real workflows?"}, t:{zh:"前沿趋势：具身智能与通用智能",en:"Frontier: embodied & general intelligence"}, i:{zh:"智能体标准化、具身智能与通往通用智能（AGI）的探索持续加速。",en:"Agent standardization, embodied AI, and the path to AGI accelerate."}},
 ];
 
@@ -500,7 +534,7 @@ const LLM = [
  {y:2018,c:"language", t:{zh:"GPT-1 / BERT",en:"GPT-1 / BERT"}, d:{zh:"GPT-1 验证生成式预训练，BERT 确立双向预训练范式。",en:"GPT-1 validated generative pretraining; BERT set the bidirectional paradigm."}},
  {y:2019,c:"scale", t:{zh:"GPT-2 / T5",en:"GPT-2 / T5"}, d:{zh:"GPT-2 展示「更大更强」，T5 统一任务为文本到文本。",en:"GPT-2 showed bigger-is-better; T5 unified tasks as text-to-text."}},
  {y:2020,c:"scale", t:{zh:"GPT-3（175B）",en:"GPT-3 (175B)"}, d:{zh:"1750 亿参数，少样本学习与涌现能力震撼业界。",en:"175B params — few-shot learning and emergence stunned the field."}},
- {y:2021,c:"code", t:{zh:"Codex / LaMDA",en:"Codex / LaMDA"}, d:{zh:"Codex 让模型会写代码，LaMDA 专攻对话。",en:"Codex brought code; LaMDA specialized in dialogue."}},
+ {y:2021,c:"chat", t:{zh:"LaMDA / GPT-3 API",en:"LaMDA / GPT-3 API"}, d:{zh:"LaMDA 专攻对话，GPT-3 API 开启大模型商用时代。",en:"LaMDA specialized in dialogue; the GPT-3 API opened commercial LLM access."}},
  {y:2022,c:"chat", t:{zh:"ChatGPT / InstructGPT / LLaMA",en:"ChatGPT / InstructGPT / LLaMA"}, d:{zh:"RLHF 让模型「会听话」，ChatGPT 引爆全球。",en:"RLHF made models follow instructions; ChatGPT went global."}},
  {y:2023,c:"scale", t:{zh:"GPT-4 / Claude / Gemini",en:"GPT-4 / Claude / Gemini"}, d:{zh:"多模态 GPT-4 登场，Claude、Gemini 入局，开源模型百花齐放。",en:"Multimodal GPT-4 arrived; Claude, Gemini, and open models bloomed."}},
  {y:2023,c:"scale", t:{zh:"DeepSeek / Qwen / GLM / 文心",en:"DeepSeek / Qwen / GLM / ERNIE"}, d:{zh:"中国大模型集体爆发，开源生态成型。",en:"Chinese LLMs surged; an open-source ecosystem formed."}},
@@ -516,97 +550,81 @@ const AGENT = [
  {y:2023,c:"agent", t:{zh:"AutoGPT / BabyAGI",en:"AutoGPT / BabyAGI"}, d:{zh:"自主智能体浪潮兴起，让 AI「自己拆任务、自己干」。",en:"Autonomous agents that decompose and execute tasks on their own."}},
  {y:2023,c:"code", t:{zh:"Function Calling",en:"Function calling"}, d:{zh:"OpenAI 让模型能调用外部工具/API，智能体有了「手」。",en:"Models gained the ability to call external tools/APIs."}},
  {y:2023,c:"scale", t:{zh:"LangChain / AutoGen / CrewAI",en:"LangChain / AutoGen / CrewAI"}, d:{zh:"智能体开发框架井喷，编排、记忆、多智能体协作成型。",en:"Agent frameworks bloomed: orchestration, memory, multi-agent."}},
- {y:2024,c:"agent", t:{zh:"Devin 自主软件工程师",en:"Devin, the AI software engineer"}, d:{zh:"Cognition 推出 Devin，展示端到端自主编程。",en:"Cognition's Devin showed end-to-end autonomous coding."}},
+ {y:2024,c:"agent", t:{zh:"企业智能体落地",en:"Enterprise agents land"}, d:{zh:"微软 Copilot 等进入办公与企业流程，智能体开始规模化商用。",en:"Microsoft Copilot and peers brought agents into everyday enterprise workflows."}},
  {y:2024,c:"policy", t:{zh:"MCP 模型上下文协议",en:"MCP (Model Context Protocol)"}, d:{zh:"Anthropic 提出 MCP，标准化「模型-工具」连接，成行业事实标准。",en:"Anthropic's MCP standardized model-tool connections."}},
- {y:2025,c:"code", t:{zh:"AI 编码大爆发",en:"The AI coding boom"}, d:{zh:"Cursor、Claude Code、Cline、Windsurf 等让「Vibe Coding」普及。",en:"Cursor, Claude Code, Cline, Windsurf popularized 'vibe coding'."}},
  {y:2025,c:"policy", t:{zh:"多智能体与标准化",en:"Multi-agent & standardization"}, d:{zh:"MCP 生态繁荣，多智能体协作与生产级编排成熟。",en:"MCP ecosystem matured; production multi-agent orchestration emerged."}},
- {y:2026,c:"agent", t:{zh:"智能体元年",en:"The year of the agent"}, d:{zh:"智能体成为主流 AI 应用形态，深度融入编码、办公与企业流程。",en:"Agents became the mainstream AI app, woven into coding, work, and enterprise."}},
+ {y:2026,c:"agent", t:{zh:"智能体元年",en:"The year of the agent"}, d:{zh:"智能体成为主流 AI 应用形态，深度融入办公与企业流程。",en:"Agents became the mainstream AI app, woven into work and enterprise."}},
 ];
 
 // per-event recommended reading links (index-aligned with AI / LLM / AGENT)
 const LINKS = {
   ai: [
-    [{l:{zh:"维基百科",en:"Wikipedia"},u:"https://en.wikipedia.org/wiki/McCulloch%E2%80%93Pitts_neuron"},{l:{zh:"人工神经元",en:"Artificial neuron"},u:"https://zh.wikipedia.org/wiki/%E4%BA%BA%E5%B7%A5%E7%A5%9E%E7%BB%8F%E5%85%83"}],
-    [{l:{zh:"图灵测试",en:"Turing test"},u:"https://en.wikipedia.org/wiki/Turing_test"},{l:{zh:"论文原文",en:"Original paper"},u:"https://en.wikipedia.org/wiki/Computing_Machinery_and_Intelligence"}],
-    [{l:{zh:"达特茅斯会议",en:"Dartmouth workshop"},u:"https://en.wikipedia.org/wiki/Dartmouth_workshop"},{l:{zh:"AI 发展史",en:"History of AI"},u:"https://en.wikipedia.org/wiki/History_of_artificial_intelligence"}],
-    [{l:{zh:"感知机",en:"Perceptron"},u:"https://en.wikipedia.org/wiki/Perceptron"},{l:{zh:"罗森布拉特",en:"Rosenblatt"},u:"https://en.wikipedia.org/wiki/Frank_Rosenblatt"}],
-    [{l:{zh:"LISP 语言",en:"Lisp"},u:"https://en.wikipedia.org/wiki/Lisp_(programming_language)"},{l:{zh:"麦卡锡",en:"McCarthy"},u:"https://en.wikipedia.org/wiki/John_McCarthy_(computer_scientist)"}],
-    [{l:{zh:"ELIZA",en:"ELIZA"},u:"https://en.wikipedia.org/wiki/ELIZA"}],
-    [{l:{zh:"《感知机》",en:"Perceptrons (book)"},u:"https://en.wikipedia.org/wiki/Perceptrons_(book)"},{l:{zh:"明斯基",en:"Minsky"},u:"https://en.wikipedia.org/wiki/Marvin_Minsky"}],
-    [{l:{zh:"AI 寒冬",en:"AI winter"},u:"https://en.wikipedia.org/wiki/AI_winter"}],
-    [{l:{zh:"专家系统",en:"Expert system"},u:"https://en.wikipedia.org/wiki/Expert_system"},{l:{zh:"XCON",en:"XCON"},u:"https://en.wikipedia.org/wiki/Xcon"}],
-    [{l:{zh:"反向传播",en:"Backpropagation"},u:"https://en.wikipedia.org/wiki/Backpropagation"},{l:{zh:"辛顿",en:"Hinton"},u:"https://en.wikipedia.org/wiki/Geoffrey_Hinton"}],
-    [{l:{zh:"卷积神经网络",en:"CNN"},u:"https://en.wikipedia.org/wiki/Convolutional_neural_network"},{l:{zh:"杨立昆",en:"LeCun"},u:"https://en.wikipedia.org/wiki/Yann_LeCun"}],
-    [{l:{zh:"深蓝",en:"Deep Blue"},u:"https://en.wikipedia.org/wiki/Deep_Blue_(chess_computer)"},{l:{zh:"IBM 历史",en:"IBM history"},u:"https://www.ibm.com/history/deep-blue"}],
-    [{l:{zh:"LSTM",en:"LSTM"},u:"https://en.wikipedia.org/wiki/Long_short-term_memory"}],
-    [{l:{zh:"深度学习",en:"Deep learning"},u:"https://en.wikipedia.org/wiki/Deep_learning"},{l:{zh:"深度信念网络",en:"DBN"},u:"https://en.wikipedia.org/wiki/Deep_belief_network"}],
-    [{l:{zh:"ImageNet",en:"ImageNet"},u:"https://en.wikipedia.org/wiki/ImageNet"},{l:{zh:"官网",en:"Site"},u:"https://www.image-net.org/"}],
-    [{l:{zh:"Watson",en:"Watson"},u:"https://en.wikipedia.org/wiki/Watson_(computer)"},{l:{zh:"IBM Watson",en:"IBM Watson"},u:"https://www.ibm.com/watson"}],
-    [{l:{zh:"AlexNet",en:"AlexNet"},u:"https://en.wikipedia.org/wiki/AlexNet"},{l:{zh:"论文",en:"Paper"},u:"https://papers.nips.cc/paper/4824-imagenet-classification-with-deep-convolutional-neural-networks"}],
-    [{l:{zh:"GAN",en:"GAN"},u:"https://en.wikipedia.org/wiki/Generative_adversarial_network"},{l:{zh:"论文 (arXiv)",en:"Paper (arXiv)"},u:"https://arxiv.org/abs/1406.2661"}],
-    [{l:{zh:"AlphaGo",en:"AlphaGo"},u:"https://en.wikipedia.org/wiki/AlphaGo_versus_Lee_Sedol"},{l:{zh:"论文 (Nature)",en:"Paper (Nature)"},u:"https://www.nature.com/articles/nature16961"}],
-    [{l:{zh:"论文 (arXiv)",en:"Paper (arXiv)"},u:"https://arxiv.org/abs/1706.03762"},{l:{zh:"维基百科",en:"Wikipedia"},u:"https://en.wikipedia.org/wiki/Transformer_(machine_learning_model)"}],
-    [{l:{zh:"论文 (arXiv)",en:"Paper (arXiv)"},u:"https://arxiv.org/abs/1810.04805"},{l:{zh:"维基百科",en:"Wikipedia"},u:"https://en.wikipedia.org/wiki/BERT_(language_model)"}],
-    [{l:{zh:"论文 (arXiv)",en:"Paper (arXiv)"},u:"https://arxiv.org/abs/2005.14165"},{l:{zh:"维基百科",en:"Wikipedia"},u:"https://en.wikipedia.org/wiki/GPT-3"}],
-    [{l:{zh:"官方公告",en:"Announcement"},u:"https://openai.com/blog/chatgpt"},{l:{zh:"维基百科",en:"Wikipedia"},u:"https://en.wikipedia.org/wiki/ChatGPT"}],
-    [{l:{zh:"官方公告",en:"Announcement"},u:"https://openai.com/research/gpt-4"},{l:{zh:"维基百科",en:"Wikipedia"},u:"https://en.wikipedia.org/wiki/GPT-4"}],
-    [{l:{zh:"GPT-4o",en:"GPT-4o"},u:"https://openai.com/index/hello-gpt-4o/"},{l:{zh:"o1 推理",en:"o1 reasoning"},u:"https://openai.com/index/introducing-openai-o1-preview/"}],
-    [{l:{zh:"MCP 协议",en:"MCP"},u:"https://www.anthropic.com/news/model-context-protocol"},{l:{zh:"Claude Code",en:"Claude Code"},u:"https://www.anthropic.com/claude-code"}],
-    [{l:{zh:"AGI",en:"AGI"},u:"https://en.wikipedia.org/wiki/Artificial_general_intelligence"},{l:{zh:"具身智能",en:"Embodied cognition"},u:"https://en.wikipedia.org/wiki/Embodied_cognition"}],
+    [{l:{zh:"麦卡洛克-皮茨神经元 · Wikipedia",en:"McCulloch–Pitts neuron · Wikipedia"},u:"https://en.wikipedia.org/wiki/McCulloch%E2%80%93Pitts_neuron"},{l:{zh:"人工神经元 · 中文维基百科",en:"Artificial neuron · zh-Wikipedia"},u:"https://zh.wikipedia.org/wiki/%E4%BA%BA%E5%B7%A5%E7%A5%9E%E7%BB%8F%E5%85%83"}],
+    [{l:{zh:"《计算机器与智能》· Wikipedia",en:"'Computing Machinery and Intelligence' · Wikipedia"},u:"https://en.wikipedia.org/wiki/Computing_Machinery_and_Intelligence"},{l:{zh:"图灵测试 · Wikipedia",en:"Turing test · Wikipedia"},u:"https://en.wikipedia.org/wiki/Turing_test"}],
+    [{l:{zh:"达特茅斯会议 · Wikipedia",en:"Dartmouth workshop · Wikipedia"},u:"https://en.wikipedia.org/wiki/Dartmouth_workshop"},{l:{zh:"人工智能史 · Wikipedia",en:"History of AI · Wikipedia"},u:"https://en.wikipedia.org/wiki/History_of_artificial_intelligence"}],
+    [{l:{zh:"感知机 · Wikipedia",en:"Perceptron · Wikipedia"},u:"https://en.wikipedia.org/wiki/Perceptron"},{l:{zh:"弗兰克·罗森布拉特 · Wikipedia",en:"Frank Rosenblatt · Wikipedia"},u:"https://en.wikipedia.org/wiki/Frank_Rosenblatt"}],
+    [{l:{zh:"Lisp 语言 · Wikipedia",en:"Lisp · Wikipedia"},u:"https://en.wikipedia.org/wiki/Lisp_(programming_language)"},{l:{zh:"约翰·麦卡锡 · Wikipedia",en:"John McCarthy · Wikipedia"},u:"https://en.wikipedia.org/wiki/John_McCarthy_(computer_scientist)"}],
+    [{l:{zh:"ELIZA · Wikipedia",en:"ELIZA · Wikipedia"},u:"https://en.wikipedia.org/wiki/ELIZA"}],
+    [{l:{zh:"《感知机》之争 · Wikipedia",en:"Perceptrons (book) · Wikipedia"},u:"https://en.wikipedia.org/wiki/Perceptrons_(book)"},{l:{zh:"马文·明斯基 · Wikipedia",en:"Marvin Minsky · Wikipedia"},u:"https://en.wikipedia.org/wiki/Marvin_Minsky"}],
+    [{l:{zh:"AI 寒冬 · Wikipedia",en:"AI winter · Wikipedia"},u:"https://en.wikipedia.org/wiki/AI_winter"}],
+    [{l:{zh:"专家系统 · Wikipedia",en:"Expert system · Wikipedia"},u:"https://en.wikipedia.org/wiki/Expert_system"},{l:{zh:"XCON · Wikipedia",en:"XCON · Wikipedia"},u:"https://en.wikipedia.org/wiki/Xcon"}],
+    [{l:{zh:"反向传播 · Wikipedia",en:"Backpropagation · Wikipedia"},u:"https://en.wikipedia.org/wiki/Backpropagation"},{l:{zh:"杰弗里·辛顿 · Wikipedia",en:"Geoffrey Hinton · Wikipedia"},u:"https://en.wikipedia.org/wiki/Geoffrey_Hinton"}],
+    [{l:{zh:"卷积神经网络 · Wikipedia",en:"CNN · Wikipedia"},u:"https://en.wikipedia.org/wiki/Convolutional_neural_network"},{l:{zh:"杨立昆 · Wikipedia",en:"Yann LeCun · Wikipedia"},u:"https://en.wikipedia.org/wiki/Yann_LeCun"}],
+    [{l:{zh:"深蓝 vs 卡斯帕罗夫 · Wikipedia",en:"Deep Blue vs Kasparov · Wikipedia"},u:"https://en.wikipedia.org/wiki/Deep_Blue_(chess_computer)"},{l:{zh:"IBM 深蓝历史页",en:"IBM: Deep Blue"},u:"https://www.ibm.com/history/deep-blue"}],
+    [{l:{zh:"LSTM · Wikipedia",en:"LSTM · Wikipedia"},u:"https://en.wikipedia.org/wiki/Long_short-term_memory"}],
+    [{l:{zh:"深度学习 · Wikipedia",en:"Deep learning · Wikipedia"},u:"https://en.wikipedia.org/wiki/Deep_learning"},{l:{zh:"深度信念网络 · Wikipedia",en:"Deep belief network · Wikipedia"},u:"https://en.wikipedia.org/wiki/Deep_belief_network"}],
+    [{l:{zh:"ImageNet · Wikipedia",en:"ImageNet · Wikipedia"},u:"https://en.wikipedia.org/wiki/ImageNet"},{l:{zh:"ImageNet 官网",en:"image-net.org"},u:"https://www.image-net.org/"}],
+    [{l:{zh:"Watson · Wikipedia",en:"Watson · Wikipedia"},u:"https://en.wikipedia.org/wiki/Watson_(computer)"},{l:{zh:"IBM Watson 官网",en:"IBM Watson"},u:"https://www.ibm.com/watson"}],
+    [{l:{zh:"AlexNet · Wikipedia",en:"AlexNet · Wikipedia"},u:"https://en.wikipedia.org/wiki/AlexNet"},{l:{zh:"《深度卷积网络的 ImageNet 分类》论文 · NeurIPS",en:"AlexNet paper · NeurIPS"},u:"https://papers.nips.cc/paper/4824-imagenet-classification-with-deep-convolutional-neural-networks"}],
+    [{l:{zh:"生成对抗网络 · Wikipedia",en:"GAN · Wikipedia"},u:"https://en.wikipedia.org/wiki/Generative_adversarial_network"},{l:{zh:"《Generative Adversarial Nets》论文 · arXiv",en:"GAN paper · arXiv"},u:"https://arxiv.org/abs/1406.2661"}],
+    [{l:{zh:"AlphaGo 对弈李世石 · Wikipedia",en:"AlphaGo vs Lee Sedol · Wikipedia"},u:"https://en.wikipedia.org/wiki/AlphaGo_versus_Lee_Sedol"},{l:{zh:"《用深度神经网络与树搜索掌握围棋》· Nature",en:"AlphaGo paper · Nature"},u:"https://www.nature.com/articles/nature16961"}],
+    [{l:{zh:"《Attention Is All You Need》论文 · arXiv",en:"'Attention Is All You Need' · arXiv"},u:"https://arxiv.org/abs/1706.03762"},{l:{zh:"Transformer 架构 · Wikipedia",en:"Transformer · Wikipedia"},u:"https://en.wikipedia.org/wiki/Transformer_(machine_learning_model)"}],
+    [{l:{zh:"《BERT》论文 · arXiv",en:"BERT paper · arXiv"},u:"https://arxiv.org/abs/1810.04805"},{l:{zh:"BERT · Wikipedia",en:"BERT · Wikipedia"},u:"https://en.wikipedia.org/wiki/BERT_(language_model)"}],
+    [{l:{zh:"《GPT-3 语言模型是少样本学习者》论文 · arXiv",en:"GPT-3 paper · arXiv"},u:"https://arxiv.org/abs/2005.14165"},{l:{zh:"GPT-3 · Wikipedia",en:"GPT-3 · Wikipedia"},u:"https://en.wikipedia.org/wiki/GPT-3"}],
+    [{l:{zh:"ChatGPT 发布公告 · OpenAI",en:"ChatGPT announcement · OpenAI"},u:"https://openai.com/blog/chatgpt"},{l:{zh:"ChatGPT · Wikipedia",en:"ChatGPT · Wikipedia"},u:"https://en.wikipedia.org/wiki/ChatGPT"}],
+    [{l:{zh:"GPT-4 发布公告 · OpenAI",en:"GPT-4 announcement · OpenAI"},u:"https://openai.com/research/gpt-4"},{l:{zh:"GPT-4 · Wikipedia",en:"GPT-4 · Wikipedia"},u:"https://en.wikipedia.org/wiki/GPT-4"}],
+    [{l:{zh:"《Hello GPT-4o》· OpenAI",en:"Hello GPT-4o · OpenAI"},u:"https://openai.com/index/hello-gpt-4o/"},{l:{zh:"o1 推理模型 · OpenAI",en:"o1 reasoning · OpenAI"},u:"https://openai.com/index/introducing-openai-o1-preview/"}],
+    [{l:{zh:"MCP 协议发布公告 · Anthropic",en:"MCP announcement · Anthropic"},u:"https://www.anthropic.com/news/model-context-protocol"},{l:{zh:"智能体 · Wikipedia",en:"Intelligent agent · Wikipedia"},u:"https://en.wikipedia.org/wiki/Intelligent_agent"}],
+    [{l:{zh:"通用人工智能 AGI · Wikipedia",en:"AGI · Wikipedia"},u:"https://en.wikipedia.org/wiki/Artificial_general_intelligence"},{l:{zh:"具身认知 · Wikipedia",en:"Embodied cognition · Wikipedia"},u:"https://en.wikipedia.org/wiki/Embodied_cognition"}],
   ],
   llm: [
-    [{l:{zh:"论文 (arXiv)",en:"Paper (arXiv)"},u:"https://arxiv.org/abs/1301.3781"},{l:{zh:"维基百科",en:"Wikipedia"},u:"https://en.wikipedia.org/wiki/Word2vec"}],
-    [{l:{zh:"Seq2Seq 论文",en:"Seq2Seq paper"},u:"https://arxiv.org/abs/1409.3215"},{l:{zh:"注意力论文",en:"Attention paper"},u:"https://arxiv.org/abs/1409.0473"}],
-    [{l:{zh:"论文 (arXiv)",en:"Paper (arXiv)"},u:"https://arxiv.org/abs/1706.03762"}],
-    [{l:{zh:"GPT-1 论文",en:"GPT-1 paper"},u:"https://openai.com/research/language-unsupervised"},{l:{zh:"BERT 论文",en:"BERT paper"},u:"https://arxiv.org/abs/1810.04805"}],
-    [{l:{zh:"GPT-2",en:"GPT-2"},u:"https://openai.com/research/better-language-models"},{l:{zh:"T5 论文",en:"T5 paper"},u:"https://arxiv.org/abs/1910.10683"}],
-    [{l:{zh:"论文 (arXiv)",en:"Paper (arXiv)"},u:"https://arxiv.org/abs/2005.14165"}],
-    [{l:{zh:"Codex 论文",en:"Codex paper"},u:"https://arxiv.org/abs/2107.03374"},{l:{zh:"LaMDA 论文",en:"LaMDA paper"},u:"https://arxiv.org/abs/2201.08239"}],
-    [{l:{zh:"InstructGPT 论文",en:"InstructGPT paper"},u:"https://arxiv.org/abs/2203.02155"},{l:{zh:"LLaMA 论文",en:"LLaMA paper"},u:"https://arxiv.org/abs/2302.13971"}],
-    [{l:{zh:"GPT-4",en:"GPT-4"},u:"https://openai.com/research/gpt-4"},{l:{zh:"Gemini",en:"Gemini"},u:"https://blog.google/technology/ai/google-gemini-ai/"}],
-    [{l:{zh:"DeepSeek",en:"DeepSeek"},u:"https://github.com/deepseek-ai/DeepSeek-LLM"},{l:{zh:"Qwen",en:"Qwen"},u:"https://github.com/QwenLM/Qwen"}],
-    [{l:{zh:"GPT-4o",en:"GPT-4o"},u:"https://openai.com/index/hello-gpt-4o/"},{l:{zh:"Claude 3.5",en:"Claude 3.5"},u:"https://www.anthropic.com/news/claude-3-5-sonnet"}],
-    [{l:{zh:"DeepSeek-V3 论文",en:"DeepSeek-V3 paper"},u:"https://arxiv.org/abs/2412.19437"},{l:{zh:"Llama 3",en:"Llama 3"},u:"https://ai.meta.com/blog/meta-llama-3/"}],
-    [{l:{zh:"DeepSeek-R1 论文",en:"DeepSeek-R1 paper"},u:"https://arxiv.org/abs/2501.12948"},{l:{zh:"GPT-5",en:"GPT-5"},u:"https://openai.com/"}],
-    [{l:{zh:"Kimi K2",en:"Kimi K2"},u:"https://www.moonshot.cn/"},{l:{zh:"Qwen3",en:"Qwen3"},u:"https://github.com/QwenLM/Qwen3"}],
-    [{l:{zh:"大语言模型",en:"LLM"},u:"https://en.wikipedia.org/wiki/Large_language_model"}],
+    [{l:{zh:"《word2vec》论文 · arXiv",en:"word2vec paper · arXiv"},u:"https://arxiv.org/abs/1301.3781"},{l:{zh:"word2vec · Wikipedia",en:"word2vec · Wikipedia"},u:"https://en.wikipedia.org/wiki/Word2vec"}],
+    [{l:{zh:"《Seq2Seq》论文 · arXiv",en:"Seq2Seq paper · arXiv"},u:"https://arxiv.org/abs/1409.3215"},{l:{zh:"《神经机器翻译注意力机制》论文 · arXiv",en:"Attention paper · arXiv"},u:"https://arxiv.org/abs/1409.0473"}],
+    [{l:{zh:"《Attention Is All You Need》论文 · arXiv",en:"'Attention Is All You Need' · arXiv"},u:"https://arxiv.org/abs/1706.03762"}],
+    [{l:{zh:"GPT-1 论文 · OpenAI",en:"GPT-1 paper · OpenAI"},u:"https://openai.com/research/language-unsupervised"},{l:{zh:"《BERT》论文 · arXiv",en:"BERT paper · arXiv"},u:"https://arxiv.org/abs/1810.04805"}],
+    [{l:{zh:"GPT-2 发布 · OpenAI",en:"GPT-2 release · OpenAI"},u:"https://openai.com/research/better-language-models"},{l:{zh:"《T5》论文 · arXiv",en:"T5 paper · arXiv"},u:"https://arxiv.org/abs/1910.10683"}],
+    [{l:{zh:"《GPT-3 语言模型》论文 · arXiv",en:"GPT-3 paper · arXiv"},u:"https://arxiv.org/abs/2005.14165"}],
+    [{l:{zh:"《LaMDA》论文 · arXiv",en:"LaMDA paper · arXiv"},u:"https://arxiv.org/abs/2201.08239"},{l:{zh:"OpenAI API 发布公告",en:"OpenAI API launch"},u:"https://openai.com/blog/openai-api"}],
+    [{l:{zh:"《InstructGPT》论文 · arXiv",en:"InstructGPT paper · arXiv"},u:"https://arxiv.org/abs/2203.02155"},{l:{zh:"《LLaMA》论文 · arXiv",en:"LLaMA paper · arXiv"},u:"https://arxiv.org/abs/2302.13971"}],
+    [{l:{zh:"GPT-4 发布 · OpenAI",en:"GPT-4 · OpenAI"},u:"https://openai.com/research/gpt-4"},{l:{zh:"Gemini 发布 · Google",en:"Gemini launch · Google"},u:"https://blog.google/technology/ai/google-gemini-ai/"}],
+    [{l:{zh:"DeepSeek-LLM · GitHub",en:"DeepSeek-LLM · GitHub"},u:"https://github.com/deepseek-ai/DeepSeek-LLM"},{l:{zh:"Qwen · GitHub",en:"Qwen · GitHub"},u:"https://github.com/QwenLM/Qwen"}],
+    [{l:{zh:"《Hello GPT-4o》· OpenAI",en:"Hello GPT-4o · OpenAI"},u:"https://openai.com/index/hello-gpt-4o/"},{l:{zh:"Claude 3.5 Sonnet 发布 · Anthropic",en:"Claude 3.5 Sonnet · Anthropic"},u:"https://www.anthropic.com/news/claude-3-5-sonnet"}],
+    [{l:{zh:"《DeepSeek-V3》论文 · arXiv",en:"DeepSeek-V3 paper · arXiv"},u:"https://arxiv.org/abs/2412.19437"},{l:{zh:"Llama 3 发布 · Meta",en:"Llama 3 launch · Meta"},u:"https://ai.meta.com/blog/meta-llama-3/"}],
+    [{l:{zh:"《DeepSeek-R1》论文 · arXiv",en:"DeepSeek-R1 paper · arXiv"},u:"https://arxiv.org/abs/2501.12948"},{l:{zh:"GPT-5 · OpenAI 官网",en:"GPT-5 · OpenAI"},u:"https://openai.com/"}],
+    [{l:{zh:"Kimi · Moonshot 官网",en:"Kimi · Moonshot"},u:"https://www.moonshot.cn/"},{l:{zh:"Qwen3 · GitHub",en:"Qwen3 · GitHub"},u:"https://github.com/QwenLM/Qwen3"}],
+    [{l:{zh:"大语言模型 · Wikipedia",en:"Large language model · Wikipedia"},u:"https://en.wikipedia.org/wiki/Large_language_model"}],
   ],
   agent: [
-    [{l:{zh:"论文 (arXiv)",en:"Paper (arXiv)"},u:"https://arxiv.org/abs/2210.03629"}],
-    [{l:{zh:"AutoGPT",en:"AutoGPT"},u:"https://github.com/Significant-Gravitas/AutoGPT"},{l:{zh:"BabyAGI",en:"BabyAGI"},u:"https://github.com/yoheinakajima/babyagi"}],
-    [{l:{zh:"官方文档",en:"Docs"},u:"https://platform.openai.com/docs/guides/function-calling"}],
-    [{l:{zh:"LangChain",en:"LangChain"},u:"https://github.com/langchain-ai/langchain"},{l:{zh:"AutoGen",en:"AutoGen"},u:"https://github.com/microsoft/autogen"}],
-    [{l:{zh:"官方公告",en:"Announcement"},u:"https://www.cognition.ai/blog/introducing-devin"}],
-    [{l:{zh:"官方公告",en:"Announcement"},u:"https://www.anthropic.com/news/model-context-protocol"},{l:{zh:"规范",en:"Spec"},u:"https://modelcontextprotocol.io/"}],
-    [{l:{zh:"Cursor",en:"Cursor"},u:"https://cursor.com/"},{l:{zh:"Claude Code",en:"Claude Code"},u:"https://www.anthropic.com/claude-code"}],
-    [{l:{zh:"MCP 生态",en:"MCP ecosystem"},u:"https://modelcontextprotocol.io/"},{l:{zh:"LangGraph",en:"LangGraph"},u:"https://github.com/langchain-ai/langgraph"}],
-    [{l:{zh:"智能体",en:"Intelligent agent"},u:"https://en.wikipedia.org/wiki/Intelligent_agent"}],
+    [{l:{zh:"《ReAct：推理与行动协同》论文 · arXiv",en:"ReAct paper · arXiv"},u:"https://arxiv.org/abs/2210.03629"}],
+    [{l:{zh:"AutoGPT · GitHub",en:"AutoGPT · GitHub"},u:"https://github.com/Significant-Gravitas/AutoGPT"},{l:{zh:"BabyAGI · GitHub",en:"BabyAGI · GitHub"},u:"https://github.com/yoheinakajima/babyagi"}],
+    [{l:{zh:"Function Calling 官方文档 · OpenAI",en:"Function calling docs · OpenAI"},u:"https://platform.openai.com/docs/guides/function-calling"}],
+    [{l:{zh:"LangChain · GitHub",en:"LangChain · GitHub"},u:"https://github.com/langchain-ai/langchain"},{l:{zh:"AutoGen · GitHub",en:"AutoGen · GitHub"},u:"https://github.com/microsoft/autogen"}],
+    [{l:{zh:"Microsoft Copilot 官网",en:"Microsoft Copilot"},u:"https://www.microsoft.com/microsoft-copilot"},{l:{zh:"《Introducing GPTs》· OpenAI",en:"Introducing GPTs · OpenAI"},u:"https://openai.com/blog/introducing-gpts"}],
+    [{l:{zh:"MCP 发布公告 · Anthropic",en:"MCP announcement · Anthropic"},u:"https://www.anthropic.com/news/model-context-protocol"},{l:{zh:"MCP 规范 · modelcontextprotocol.io",en:"MCP spec · modelcontextprotocol.io"},u:"https://modelcontextprotocol.io/"}],
+    [{l:{zh:"LangGraph · GitHub",en:"LangGraph · GitHub"},u:"https://github.com/langchain-ai/langgraph"},{l:{zh:"MCP 生态 · modelcontextprotocol.io",en:"MCP ecosystem · modelcontextprotocol.io"},u:"https://modelcontextprotocol.io/"}],
+    [{l:{zh:"智能体 · Wikipedia",en:"Intelligent agent · Wikipedia"},u:"https://en.wikipedia.org/wiki/Intelligent_agent"},{l:{zh:"软件智能体 · Wikipedia",en:"Software agent · Wikipedia"},u:"https://en.wikipedia.org/wiki/Software_agent"}],
   ],
 };
 
 const AGENT_TECH = [
  {t:{zh:"大模型（大脑）",en:"LLM (the brain)"}, d:{zh:"GPT、Claude、DeepSeek、Qwen 等提供推理与规划能力。",en:"GPT, Claude, DeepSeek, Qwen provide reasoning & planning."}},
- {t:{zh:"工具调用",en:"Tool / function calling"}, d:{zh:"让模型调用搜索、代码、API 等外部能力。",en:"Let models call search, code, APIs, and more."}},
+ {t:{zh:"工具调用",en:"Tool / function calling"}, d:{zh:"让模型调用搜索、数据库、API 等外部能力。",en:"Let models call search, databases, APIs, and more."}},
  {t:{zh:"MCP 协议",en:"MCP protocol"}, d:{zh:"Anthropic 提出的开放标准，统一连接模型与工具/数据。",en:"Anthropic's open standard connecting models to tools/data."}},
  {t:{zh:"记忆系统",en:"Memory"}, d:{zh:"短期上下文 + 长期向量记忆，让智能体「记得住」。",en:"Short-term context + long-term vector memory."}},
  {t:{zh:"规划与反思",en:"Planning & reflection"}, d:{zh:"ReAct、反思、任务分解，让智能体自我纠错。",en:"ReAct, reflection, and decomposition for self-correction."}},
  {t:{zh:"多智能体协作",en:"Multi-agent systems"}, d:{zh:"多个角色化智能体分工协作，处理复杂流程。",en:"Role-based agents collaborate on complex workflows."}},
  {t:{zh:"RAG 检索增强",en:"RAG"}, d:{zh:"检索外部知识库，减少幻觉、增强事实性。",en:"Retrieve external knowledge to reduce hallucination."}},
  {t:{zh:"安全护栏",en:"Guardrails"}, d:{zh:"权限控制、内容审核、人工审批，守住质量与安全。",en:"Permissions, moderation, and human approval for safety."}},
-];
-
-const CODING_TOOLS = [
- {t:{zh:"GitHub Copilot",en:"GitHub Copilot"}, y:{zh:"2021 预览 · 2022 发布",en:"2021 preview · 2022 GA"}, d:{zh:"代码补全鼻祖，开启 AI 编程时代。",en:"The original code-completion tool that started the AI-coding era."}},
- {t:{zh:"Cursor",en:"Cursor"}, y:{zh:"2023",en:"2023"}, d:{zh:"AI 原生 IDE，把对话式编码带入主流。",en:"AI-native IDE that mainstreamed conversational coding."}},
- {t:{zh:"Cline",en:"Cline"}, y:{zh:"2024",en:"2024"}, d:{zh:"开源 VS Code 智能体，规划-执行-自纠错。",en:"Open-source VS Code agent: plan, act, self-correct."}},
- {t:{zh:"Windsurf (Codeium)",en:"Windsurf (Codeium)"}, y:{zh:"2024",en:"2024"}, d:{zh:"Agentic 流程式 IDE，强调「心流」体验。",en:"Agentic, flow-oriented IDE experience."}},
- {t:{zh:"Devin (Cognition)",en:"Devin (Cognition)"}, y:{zh:"2024.3",en:"Mar 2024"}, d:{zh:"自主 AI 软件工程师，端到端完成任务。",en:"Autonomous AI software engineer, end-to-end."}},
- {t:{zh:"Claude Code (Anthropic)",en:"Claude Code (Anthropic)"}, y:{zh:"2025.2",en:"Feb 2025"}, d:{zh:"终端里的智能体编程，Agentic 编码代表。",en:"Terminal-native agentic coding, a benchmark setter."}},
- {t:{zh:"OpenAI Codex CLI / Codex",en:"OpenAI Codex CLI"}, y:{zh:"2025",en:"2025"}, d:{zh:"云端智能体编程，把任务交给 AI 后台执行。",en:"Cloud agentic coding that runs tasks in the background."}},
- {t:{zh:"Gemini CLI (Google)",en:"Gemini CLI (Google)"}, y:{zh:"2025",en:"2025"}, d:{zh:"Google 的终端智能体，与生态深度集成。",en:"Google's terminal agent, deeply integrated with its ecosystem."}},
- {t:{zh:"GitHub Copilot agent mode",en:"Copilot agent mode"}, y:{zh:"2025",en:"2025"}, d:{zh:"从补全升级为可自主改多文件的智能体。",en:"Upgraded from completion to multi-file autonomous edits."}},
- {t:{zh:"OpenHands（前 OpenDevin）",en:"OpenHands (ex-OpenDevin)"}, y:{zh:"2024",en:"2024"}, d:{zh:"开源自主编码智能体，社区共建。",en:"Open-source autonomous coding agent."}},
- {t:{zh:"豆包 MarsCode / 通义灵码 / Trae",en:"MarsCode / Lingma / Trae"}, y:{zh:"2024–2025",en:"2024–2025"}, d:{zh:"国产 AI 编码工具生态快速成熟。",en:"China's AI-coding tool ecosystem matured fast."}},
 ];
 
 const POLICIES = [
@@ -619,7 +637,7 @@ const POLICIES = [
 ];
 
 const APPLY = [
- {t:{zh:"AI 编码 / 研发",en:"AI coding / R&D"}, d:{zh:"智能体读代码、改代码、跑测试，成为开发者日常生产力。",en:"Agents read, edit, and test code — daily developer leverage."}},
+ {t:{zh:"内容创作与办公",en:"Content & office work"}, d:{zh:"文案、总结、翻译、设计的一站式数字员工。",en:"Copywriting, summarization, translation, design — a one-stop digital worker."}},
  {t:{zh:"客服与销售",en:"Support & sales"}, d:{zh:"7×24 智能客服、线索跟进与个性化营销。",en:"24/7 support, lead follow-up, personalized outreach."}},
  {t:{zh:"个人助理",en:"Personal assistant"}, d:{zh:"日程、邮件、文档、信息检索的一站式数字员工。",en:"A one-stop digital worker for calendar, email, docs, search."}},
  {t:{zh:"研究分析",en:"Research & analysis"}, d:{zh:"多智能体协作检索、阅读、对比与生成报告。",en:"Multi-agent search, reading, comparison, and report writing."}},
@@ -682,14 +700,14 @@ function renderStatic(){
   document.getElementById('langEn').className = 'lang-seg'+(LANG==='en'?' on':'');
 }
 
-function makeTrack(id, data, onSelect, selected){
+function makeTrack(id, data, linksArr){
   const track=document.getElementById(id);
   track.innerHTML='';
   data.forEach((d,i)=>{
     const node=document.createElement('div');
-    node.className='tl-node'+(i===selected?' active':'');
+    node.className='tl-node';
     node.innerHTML=`<div class="tick"></div><div class="dot"></div><div class="yr">${d.y}</div>`;
-    node.onclick=()=>{ onSelect(i); highlight(track,i); };
+    node.onclick=(e)=>{ e.stopPropagation(); openPop(node, d, (linksArr&&linksArr[i])||[]); highlight(track,i); };
     track.appendChild(node);
   });
 }
@@ -697,41 +715,60 @@ function highlight(track,i){
   [...track.children].forEach((c,j)=>c.classList.toggle('active',j===i));
 }
 
-function catName(c){
-  const m={brain:{zh:"神经网络",en:"Neural network"},chat:{zh:"对话",en:"Dialogue"},code:{zh:"代码",en:"Code"},network:{zh:"网络结构",en:"Network"},vision:{zh:"计算机视觉",en:"Vision"},game:{zh:"博弈",en:"Games"},generation:{zh:"生成式",en:"Generative"},scale:{zh:"规模",en:"Scaling"},agent:{zh:"智能体",en:"Agent"},policy:{zh:"治理",en:"Policy"},data:{zh:"数据",en:"Data"},language:{zh:"语言",en:"Language"},winter:{zh:"寒冬",en:"Winter"}};
-  return (m[c]&&m[c][LANG])||'';
+function hostOf(u){
+  try{ return new URL(u).hostname.replace(/^www\./,''); }catch(e){ return ''; }
 }
 
-function renderDetail(id, data, i, linksArr){
-  const el=document.getElementById(id);
-  if(!el) return;
-  const d=data[i];
+function openPop(node, d, links){
+  const pop=document.getElementById('pop');
+  if(!pop) return;
   const isAI = !!d.q;
-  let fields='';
-  if(isAI){
-    fields = `<div class="d-field"><div class="k k-q">${LANG==='zh'?'问题':'Problem'}</div><div class="v">${L(d.q)}</div></div>`+
-             `<div class="d-field"><div class="k k-t">${LANG==='zh'?'技术':'Technology'}</div><div class="v">${L(d.t)}</div></div>`+
-             `<div class="d-field"><div class="k k-i">${LANG==='zh'?'影响':'Impact'}</div><div class="v">${L(d.i)}</div></div>`;
-  }else{
-    fields = `<div class="d-field" style="grid-column:1/-1"><div class="k k-t">${LANG==='zh'?'说明':'Detail'}</div><div class="v">${L(d.d)}</div></div>`;
-  }
-  const links = (linksArr && linksArr[i])||[];
-  const linksHtml = links.length
-    ? `<div class="d-links"><div class="d-links-h">${LANG==='zh'?'延伸阅读 · 论文 / 新闻':'Further reading · papers / news'}</div><div class="d-links-list">`+
-      links.map(l=>`<a class="d-link" href="${l.u}" target="_blank" rel="noopener noreferrer"><span>${L(l.l)}</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></a>`).join('')+
-      `</div></div>`
-    : '';
-  el.innerHTML=`
-    <div>
-      <div class="d-year">${d.y}</div>
-      <div class="d-title">${L(d.t)}</div>
-      <div class="d-fields">${fields}</div>
-      ${linksHtml}
-    </div>
-    <div class="d-visual-wrap">
-      <div class="d-visual">${icon(d.c)}</div>
-      <div class="d-cap">${catName(d.c)}</div>
-    </div>`;
+  const desc = isAI ? L(d.i) : L(d.d);
+  document.getElementById('popPoster').innerHTML = icon(d.c) + `<span class="pop-year-mark">${d.y}</span>`;
+  document.getElementById('popTitle').textContent = L(d.t);
+  document.getElementById('popDesc').textContent = desc;
+  document.getElementById('popReadsH').textContent = t('pop_reads');
+  document.getElementById('popLinks').innerHTML = links.map(l=>{
+    const host=hostOf(l.u);
+    return `<a class="pop-link" href="${l.u}" target="_blank" rel="noopener noreferrer">
+      <span class="pl-main"><span class="pl-t">${L(l.l)}</span><span class="pl-h">${host}</span></span>
+      <svg class="pl-arrow" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg>
+    </a>`;
+  }).join('');
+  pop.hidden=false;
+  pop.classList.remove('show');
+  requestAnimationFrame(()=>{ placePop(node,pop); pop.classList.add('show'); });
+}
+
+function placePop(node,pop){
+  const r=node.getBoundingClientRect();
+  const pw=pop.offsetWidth, ph=pop.offsetHeight;
+  const vw=window.innerWidth;
+  let left=Math.min(Math.max(r.left+r.width/2-pw/2,10),vw-pw-10);
+  let below=false;
+  let top=r.top-ph-14;
+  if(top<70){ top=r.bottom+14; below=true; }
+  pop.style.left=left+'px';
+  pop.style.top=top+'px';
+  pop.classList.toggle('below',below);
+  const ax=Math.min(Math.max(r.left+r.width/2-left-6,10),pw-22);
+  pop.style.setProperty('--ax',ax+'px');
+}
+
+function closePop(){
+  const pop=document.getElementById('pop');
+  if(!pop||pop.hidden) return;
+  pop.hidden=true;
+  pop.classList.remove('show');
+}
+
+function initPopDismiss(){
+  document.addEventListener('mousedown',(e)=>{
+    const pop=document.getElementById('pop');
+    if(pop&&!pop.hidden&&!pop.contains(e.target)&&!e.target.closest('.tl-node')) closePop();
+  });
+  document.addEventListener('keydown',(e)=>{ if(e.key==='Escape') closePop(); });
+  window.addEventListener('scroll',closePop,{passive:true});
 }
 
 /* charts */
@@ -834,9 +871,6 @@ function renderLists(){
   const tech=document.getElementById('agentTech');
   tech.innerHTML=AGENT_TECH.map(x=>`<div class="item-card"><div class="t">${L(x.t)}</div><div class="d">${L(x.d)}</div></div>`).join('');
 
-  const ct=document.getElementById('codingTable');
-  ct.innerHTML=`<table><thead><tr><th style="width:220px">${LANG==='zh'?'工具':'Tool'}</th><th style="width:150px">${LANG==='zh'?'时间':'Time'}</th><th>${LANG==='zh'?'说明':'Description'}</th></tr></thead><tbody>${CODING_TOOLS.map(x=>`<tr><td style="color:#e8eefb;font-weight:600">${L(x.t)}</td><td>${L(x.y)}</td><td>${L(x.d)}</td></tr>`).join('')}</tbody></table>`;
-
   document.getElementById('policyList').innerHTML=POLICIES.map(x=>`<div class="item-card"><div class="t">${L(x.t)}</div><div class="d">${L(x.d)}</div></div>`).join('');
   document.getElementById('applyList').innerHTML=APPLY.map(x=>`<div class="item-card"><div class="t">${L(x.t)}</div><div class="d">${L(x.d)}</div></div>`).join('');
   document.getElementById('glossGrid').innerHTML=GLOSSARY.map(x=>`<div class="gloss"><b>${L(x.t)}</b><span>${L(x.d)}</span></div>`).join('');
@@ -854,15 +888,12 @@ function renderVTimeline(id, data, kind){
 }
 
 /* state + render */
-const state={ai:0,llm:0,agent:0};
 function renderAll(){
   renderStatic();
-  makeTrack('aiTrack',AI,i=>{state.ai=i;renderDetail('aiDetail',AI,i,LINKS.ai);},state.ai);
-  makeTrack('llmTrack',LLM,i=>{state.llm=i;renderDetail('llmDetail',LLM,i,LINKS.llm);},state.llm);
-  makeTrack('agentTrack',AGENT,i=>{state.agent=i;renderDetail('agentDetail',AGENT,i,LINKS.agent);},state.agent);
-  renderDetail('aiDetail',AI,state.ai,LINKS.ai);
-  renderDetail('llmDetail',LLM,state.llm,LINKS.llm);
-  renderDetail('agentDetail',AGENT,state.agent,LINKS.agent);
+  closePop();
+  makeTrack('aiTrack',AI,LINKS.ai);
+  makeTrack('llmTrack',LLM,LINKS.llm);
+  makeTrack('agentTrack',AGENT,LINKS.agent);
   renderVTimeline('aiVT',AI,'ai');
   renderVTimeline('llmVT',LLM,'llm');
   chartDensity(); chartParams(); chartAbility(); renderTree(); renderLists();
@@ -905,6 +936,7 @@ renderAll();
 initStars();
 initReveal();
 initCounters();
+initPopDismiss();
 </script>
 </body>
 </html>
