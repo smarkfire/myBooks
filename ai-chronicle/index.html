@@ -63,9 +63,10 @@ section{padding:88px 0;position:relative}
 .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:16px;letter-spacing:.02em}
 .logo .dot{width:11px;height:11px;border-radius:50%;background:linear-gradient(135deg,var(--cyan),var(--violet));box-shadow:0 0 14px var(--cyan)}
 .top-actions{display:flex;align-items:center;gap:12px}
-.lang-btn{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:var(--muted);background:var(--panel2);border:1px solid var(--line2);border-radius:999px;padding:7px 14px;cursor:pointer;transition:.2s}
-.lang-btn:hover{color:var(--text);border-color:var(--cyan);box-shadow:var(--glow)}
-.lang-btn .active{color:var(--cyan)}
+.lang-switch{display:inline-flex;align-items:center;gap:2px;background:var(--panel2);border:1px solid var(--line2);border-radius:999px;padding:3px}
+.lang-seg{border:none;background:transparent;color:var(--muted);font-size:12.5px;font-weight:600;font-family:inherit;padding:5px 12px;border-radius:999px;cursor:pointer;transition:.18s;line-height:1.2}
+.lang-seg:hover{color:var(--text)}
+.lang-seg.on{background:rgba(34,211,238,.16);color:var(--cyan);box-shadow:inset 0 0 0 1px rgba(34,211,238,.35)}
 .nav-links{display:flex;gap:6px;flex-wrap:wrap}
 .nav-links a{font-size:13px;color:var(--muted);padding:7px 12px;border-radius:8px;transition:.2s}
 .nav-links a:hover{color:var(--text);background:var(--panel2)}
@@ -158,7 +159,7 @@ section{padding:88px 0;position:relative}
 
 /* ---------- lineage tree ---------- */
 .tree-wrap{overflow-x:auto;margin-top:8px;padding:10px 0}
-.tree-svg{min-width:860px;width:100%;height:auto}
+.tree-svg{min-width:680px;width:100%;height:auto}
 
 /* ---------- chips / lists ---------- */
 .chips{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
@@ -192,14 +193,8 @@ tbody tr:hover td{background:rgba(34,211,238,.04)}
 /* footer */
 footer{border-top:1px solid var(--line);padding:46px 0 70px;color:var(--dim);font-size:13px}
 footer .row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-
-/* reveal */
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
 .reveal.in{opacity:1;transform:none}
-
-/* toast */
-#toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:rgba(15,20,34,.92);border:1px solid var(--line2);color:var(--text);padding:11px 20px;border-radius:10px;font-size:14px;opacity:0;pointer-events:none;transition:.3s;z-index:99;backdrop-filter:blur(8px)}
-#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 </style>
 </head>
 <body>
@@ -216,7 +211,10 @@ footer .row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
         <a href="#theme-llm" data-i18n="nav_llm">大模型</a>
         <a href="#theme-agent" data-i18n="nav_agent">智能体</a>
       </nav>
-      <button class="lang-btn" id="langBtn" onclick="toggleLang()"><span id="langLabel">中文</span> <span style="opacity:.5">·</span> <span>EN</span></button>
+      <div class="lang-switch" role="group" aria-label="Language / 语言">
+        <button class="lang-seg" id="langZh" onclick="setLang('zh')">中文</button>
+        <button class="lang-seg" id="langEn" onclick="setLang('en')">EN</button>
+      </div>
     </div>
   </div>
 </header>
@@ -376,8 +374,6 @@ footer .row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   </div>
 </footer>
 
-<div id="toast"></div>
-
 <script>
 /* ============================================================
    1. i18n static dictionary
@@ -413,7 +409,7 @@ const I18N = {
   theme2_title:{zh:"大模型：从「猜下一个字」到通用智能",en:"LLMs: from predicting the next token to general intelligence"},
   theme2_sub:{zh:"大模型的起点，是 2017 年那篇只有 8 位作者的论文《Attention Is All You Need》。此后，规模、数据、算力三重飞轮，把「预测下一个词」的机器推向了写诗、编程与推理。",en:"It began with the 2017 paper 'Attention Is All You Need' by eight authors. Scale, data, and compute then pushed a next-token predictor toward poetry, code, and reasoning."},
   chart2_title:{zh:"参数规模跃迁（对数坐标）",en:"Parameter scaling (log scale)"},
-  chart2_note:{zh:"从 1.17 亿到数千亿，模型规模在 6 年内增长了约 4 个数量级。",en:"From 117M to hundreds of billions — roughly 4 orders of magnitude in 6 years."},
+  chart2_note:{zh:"从 1.17 亿到数千亿，模型规模在 6 年内增长约 4 个数量级。（GPT-4 参数为业界估算，官方未公开）",en:"From 117M to hundreds of billions — roughly 4 orders of magnitude in 6 years. (GPT-4 size is an industry estimate; not officially disclosed.)"},
   chart3_title:{zh:"能力涌现：从语言到多模态与推理",en:"Capability emergence: language → multimodal → reasoning"},
   chart3_note:{zh:"大模型能力横向扩张：文本 → 代码 → 图像 → 语音 → 视频 → 推理。",en:"Capabilities expanded horizontally: text → code → image → audio → video → reasoning."},
   tree_title:{zh:"大模型谱系图",en:"LLM lineage tree"},
@@ -436,7 +432,6 @@ const I18N = {
 ============================================================ */
 // category -> icon
 function icon(cat){
-  const s={stroke:"currentColor",fill:"none","stroke-width":1.6,"stroke-linecap":"round","stroke-linejoin":"round"};
   const p={
     brain:'<circle cx="60" cy="40" r="8"/><circle cx="35" cy="70" r="7"/><circle cx="85" cy="70" r="7"/><circle cx="60" cy="95" r="6"/><line x1="56" y1="47" x2="39" y2="65"/><line x1="64" y1="47" x2="81" y2="65"/><line x1="47" y1="75" x2="58" y2="90"/><line x1="73" y1="75" x2="62" y2="90"/>',
     chat:'<path d="M25 30 h70 a8 8 0 0 1 8 8 v30 a8 8 0 0 1-8 8 H55 L38 90 v-14 h-13 a8 8 0 0 1-8-8 V38 a8 8 0 0 1 8-8 z"/><circle cx="45" cy="52" r="4"/><circle cx="60" cy="52" r="4"/><circle cx="75" cy="52" r="4"/>',
@@ -453,7 +448,7 @@ function icon(cat){
     winter:'<path d="M40 30 L80 30 M60 26 L60 34 M36 50 L84 50 M60 46 L60 54 M40 70 L80 70 M60 66 L60 74" stroke-width="2"/>',
   };
   const c = p[cat] || p.brain;
-  return `<svg viewBox="0 0 120 120" width="120" height="120" style="color:var(--cyan)">${c}</svg>`;
+  return `<svg viewBox="0 0 120 120" width="120" height="120" style="color:var(--cyan)" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${c}</svg>`;
 }
 
 const AI = [
@@ -594,13 +589,13 @@ function detectLang(){
 }
 function t(k){ return (I18N[k]&&I18N[k][LANG])||k; }
 function L(obj){ return (obj&&obj[LANG])||''; }
-function toggleLang(){
-  LANG = LANG==='zh'?'en':'zh';
+function setLang(l){
+  if(l===LANG) return;
+  LANG=l;
   try{ localStorage.setItem('ai-chronicle-lang',LANG);}catch(e){}
   document.documentElement.lang = LANG==='zh'?'zh-CN':'en';
   renderAll();
 }
-function toast(msg){ const el=document.getElementById('toast'); el.textContent=msg; el.classList.add('show'); setTimeout(()=>el.classList.remove('show'),1600); }
 
 /* ============================================================
    4. Render helpers
@@ -610,7 +605,8 @@ function renderStatic(){
     const k=el.getAttribute('data-i18n');
     if(I18N[k]) el.innerHTML=t(k);
   });
-  document.getElementById('langLabel').textContent = LANG==='zh'?'中文':'EN';
+  document.getElementById('langZh').className = 'lang-seg'+(LANG==='zh'?' on':'');
+  document.getElementById('langEn').className = 'lang-seg'+(LANG==='en'?' on':'');
 }
 
 function makeTrack(id, data, onSelect, selected){
@@ -630,6 +626,7 @@ function highlight(track,i){
 
 function renderDetail(id, data, i){
   const el=document.getElementById(id);
+  if(!el) return;
   const d=data[i];
   const isAI = !!d.q;
   let fields='';
@@ -729,7 +726,7 @@ function renderTree(){
   }
   assign(flat[flat.length-1]);
   const nodeX=l=>[70,310,570,840][l]||840;
-  const Y=y=>40+y*54;
+  const Y=y=>40+y*50;
   let edges='',nn='';
   flat.forEach(n=>{
     const x=nodeX(n.level), y=Y(n.y);
@@ -740,8 +737,9 @@ function renderTree(){
     nn+=`<rect x="${x}" y="${y-14}" width="${wBox}" height="28" rx="14" fill="rgba(255,255,255,.05)" stroke="${col}" stroke-opacity=".7"/><text x="${x+wBox/2}" y="${y+4}" text-anchor="middle" fill="#e8eefb" font-size="12">${n.n}</text>`;
   });
   svg.innerHTML=`${edges}${nn}`;
-  svg.setAttribute('height', Math.max(560, leaf*54+80));
-  svg.setAttribute('viewBox', `0 0 1000 ${Math.max(560, leaf*54+80)}`);
+  const H=Math.max(560, leaf*50+80);
+  svg.setAttribute('height', H);
+  svg.setAttribute('viewBox', `0 0 760 ${H}`);
 }
 
 function renderLists(){
@@ -759,9 +757,10 @@ function renderLists(){
 /* vertical timelines */
 function renderVTimeline(id, data, kind){
   const el=document.getElementById(id);
+  if(!el) return;
   el.innerHTML=data.map(d=>{
-    const title = kind==='ai' ? L(d.t) : L(d.t);
-    const body = kind==='ai' ? `${LANG==='zh'?'【问题】':'[Problem] '}${L(d.q)}<br>${LANG==='zh'?'【技术】':'[Tech] '}${L(d.t)}<br>${LANG==='zh'?'【影响】':'[Impact] '}${L(d.i)}` : L(d.d);
+    const title = L(d.t);
+    const body = kind==='ai' ? `${LANG==='zh'?'【问题】':'[Problem] '}${L(d.q)}<br>${LANG==='zh'?'【影响】':'[Impact] '}${L(d.i)}` : L(d.d);
     return `<div class="v-item"><div class="v-year">${d.y}</div><div class="v-title">${title}</div><div class="v-text">${body}</div></div>`;
   }).join('');
 }
@@ -778,7 +777,6 @@ function renderAll(){
   renderDetail('agentDetail',AGENT,state.agent);
   renderVTimeline('aiVT',AI,'ai');
   renderVTimeline('llmVT',LLM,'llm');
-  renderVTimeline('agentVT',AGENT,'agent');
   chartDensity(); chartParams(); chartAbility(); renderTree(); renderLists();
 }
 
@@ -805,7 +803,7 @@ function initCounters(){
     if(!e.isIntersecting) return;
     const el=e.target; const target=+el.getAttribute('data-count'); io.unobserve(el);
     const dur=1300, t0=performance.now();
-    function step(t){ const p=Math.min((t-t0)/dur,1); const eased=1-Math.pow(1-p,3); el.textContent=Math.round(target*eased).toLocaleString(); if(p<1) requestAnimationFrame(step); }
+    function step(t){ const p=Math.min((t-t0)/dur,1); const eased=1-Math.pow(1-p,3); const val=Math.round(target*eased); el.textContent=(target>=1000&&target<=2100)?String(val):val.toLocaleString(); if(p<1) requestAnimationFrame(step); }
     requestAnimationFrame(step);
   }),{threshold:.4});
   document.querySelectorAll('[data-count]').forEach(el=>io.observe(el));
@@ -813,6 +811,7 @@ function initCounters(){
 function scrollToId(id){ document.getElementById(id).scrollIntoView({behavior:'smooth'}); }
 
 /* init */
+document.documentElement.lang = LANG==='zh'?'zh-CN':'en';
 renderAll();
 initStars();
 initReveal();
