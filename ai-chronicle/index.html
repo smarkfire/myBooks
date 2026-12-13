@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>彬哥说 · AI 编年史</title>
 <meta name="description" content="彬哥说 · 一部关于人工智能、大语言模型与智能体的编年史：从 1943 年的第一个神经元到 2026 年的智能体时代。">
-<link rel="icon" href="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0f1c'/%3E%3Crect x='4' y='4' width='56' height='56' rx='12' fill='none' stroke='%2322d3ee' stroke-width='2' opacity='.7'/%3E%3Ctext x='32' y='45' font-size='34' font-weight='900' text-anchor='middle' fill='%2322d3ee' font-family='sans-serif'%3E%E5%BD%AC%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314110c'/%3E%3Ccircle cx='32' cy='32' r='26' fill='none' stroke='%23d9a55f' stroke-width='3'/%3E%3Ccircle cx='32' cy='26' r='8' fill='none' stroke='%23e8c893' stroke-width='2.4'/%3E%3Cpath d='M25 24 Q25.6 15 32 15 Q38.4 15 39 24' fill='none' stroke='%23e8c893' stroke-width='2.2' stroke-linecap='round'/%3E%3Ccircle cx='28.6' cy='26.4' r='2.9' fill='none' stroke='%23e8c893' stroke-width='1.8'/%3E%3Ccircle cx='35.4' cy='26.4' r='2.9' fill='none' stroke='%23e8c893' stroke-width='1.8'/%3E%3Cpath d='M28.8 31.4 Q32 33.8 35.2 31.4' fill='none' stroke='%23e8c893' stroke-width='1.9' stroke-linecap='round'/%3E%3Cpath d='M20 50 Q22 38 32 38 Q42 38 44 50' fill='none' stroke='%23e8c893' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
 <style>
 :root{
   --bg:#05070d;
@@ -61,12 +61,11 @@ section{padding:88px 0;position:relative}
 /* ---------- topbar ---------- */
 .topbar{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(5,7,13,.72);border-bottom:1px solid var(--line)}
 .topbar-in{display:flex;align-items:center;justify-content:space-between;height:62px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
-.brand-badge{display:block;filter:drop-shadow(0 0 8px rgba(34,211,238,.45))}
-.brand-txt{display:flex;flex-direction:column;line-height:1.25}
-.brand-name{font-size:17px;font-weight:900;letter-spacing:.04em;background:linear-gradient(92deg,var(--cyan) 10%,var(--blue) 55%,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
-.brand-name .say{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;margin-left:7px;padding:0 5px;border-radius:8px;background:linear-gradient(135deg,rgba(34,211,238,.16),rgba(168,85,247,.16));border:1px solid rgba(34,211,238,.55);-webkit-text-fill-color:var(--cyan);font-size:13.5px;transform:translateY(-1px)}
-.brand-tag{font-size:11.5px;color:var(--dim);letter-spacing:.08em}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand-badge{display:block;flex:0 0 auto;filter:drop-shadow(0 0 10px rgba(217,165,95,.40))}
+.brand-txt{display:flex;flex-direction:column;line-height:1.2}
+.brand-name{font-size:19.5px;font-weight:900;letter-spacing:.09em;background:linear-gradient(96deg,#f9e9c9 4%,#e0b06c 54%,#c1944f 96%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand-tag{font-size:11px;color:var(--muted);letter-spacing:.14em;margin-top:3px}
 .top-actions{display:flex;align-items:center;gap:12px}
 .lang-switch{display:inline-flex;align-items:center;gap:2px;background:var(--panel2);border:1px solid var(--line2);border-radius:999px;padding:3px}
 .lang-seg{border:none;background:transparent;color:var(--muted);font-size:12.5px;font-weight:600;font-family:inherit;padding:5px 12px;border-radius:999px;cursor:pointer;transition:.18s;line-height:1.2}
@@ -223,14 +222,19 @@ footer .row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 <header class="topbar">
   <div class="wrap topbar-in">
     <a class="brand" href="#hero" aria-label="彬哥说 · AI 编年史">
-      <svg class="brand-badge" viewBox="0 0 40 40" width="34" height="34" aria-hidden="true">
-        <defs><linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#a855f7"/></linearGradient></defs>
-        <rect x="2" y="2" width="36" height="36" rx="11" fill="rgba(255,255,255,.05)" stroke="url(#bg1)" stroke-width="1.8"/>
-        <text x="20" y="27" text-anchor="middle" font-size="19" font-weight="900" fill="url(#bg1)" font-family="inherit">彬</text>
-        <circle cx="31.5" cy="9.5" r="3" fill="#22d3ee"/>
+      <svg class="brand-badge" viewBox="0 0 40 40" width="41" height="41" aria-hidden="true">
+        <circle cx="20" cy="20" r="18.4" fill="rgba(217,165,95,.07)" stroke="#d9a55f" stroke-width="1.7"/>
+        <circle cx="20" cy="20" r="15.2" fill="none" stroke="#d9a55f" stroke-width=".7" opacity=".45"/>
+        <circle cx="20" cy="16" r="5.5" fill="none" stroke="#e8c893" stroke-width="1.5"/>
+        <path d="M15.3 14.9 Q15.7 9.5 20 9.5 Q24.3 9.5 24.7 14.9" fill="none" stroke="#e8c893" stroke-width="1.4" stroke-linecap="round"/>
+        <circle cx="17.9" cy="16.2" r="1.9" fill="none" stroke="#e8c893" stroke-width="1.1"/>
+        <circle cx="22.1" cy="16.2" r="1.9" fill="none" stroke="#e8c893" stroke-width="1.1"/>
+        <line x1="19.8" y1="16.2" x2="20.2" y2="16.2" stroke="#e8c893" stroke-width="1.1"/>
+        <path d="M18 19.4 Q20 20.9 22 19.4" fill="none" stroke="#e8c893" stroke-width="1.2" stroke-linecap="round"/>
+        <path d="M12.8 32.6 Q13.9 24.4 20 24.4 Q26.1 24.4 27.2 32.6" fill="none" stroke="#e8c893" stroke-width="1.5" stroke-linecap="round"/>
       </svg>
       <span class="brand-txt">
-        <b class="brand-name">彬哥<span class="say">说</span></b>
+        <b class="brand-name">彬哥说</b>
         <span class="brand-tag" data-i18n="brand_tag">AI 编年史</span>
       </span>
     </a>
@@ -386,14 +390,18 @@ footer .row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <div class="row">
       <div>
         <a class="brand" href="#hero" style="margin-bottom:10px" aria-label="彬哥说 · AI 编年史">
-          <svg class="brand-badge" viewBox="0 0 40 40" width="30" height="30" aria-hidden="true">
-            <defs><linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#a855f7"/></linearGradient></defs>
-            <rect x="2" y="2" width="36" height="36" rx="11" fill="rgba(255,255,255,.05)" stroke="url(#bg2)" stroke-width="1.8"/>
-            <text x="20" y="27" text-anchor="middle" font-size="19" font-weight="900" fill="url(#bg2)" font-family="inherit">彬</text>
-            <circle cx="31.5" cy="9.5" r="3" fill="#22d3ee"/>
+          <svg class="brand-badge" viewBox="0 0 40 40" width="32" height="32" aria-hidden="true">
+            <circle cx="20" cy="20" r="18.4" fill="rgba(217,165,95,.07)" stroke="#d9a55f" stroke-width="1.7"/>
+            <circle cx="20" cy="16" r="5.5" fill="none" stroke="#e8c893" stroke-width="1.5"/>
+            <path d="M15.3 14.9 Q15.7 9.5 20 9.5 Q24.3 9.5 24.7 14.9" fill="none" stroke="#e8c893" stroke-width="1.4" stroke-linecap="round"/>
+            <circle cx="17.9" cy="16.2" r="1.9" fill="none" stroke="#e8c893" stroke-width="1.1"/>
+            <circle cx="22.1" cy="16.2" r="1.9" fill="none" stroke="#e8c893" stroke-width="1.1"/>
+            <line x1="19.8" y1="16.2" x2="20.2" y2="16.2" stroke="#e8c893" stroke-width="1.1"/>
+            <path d="M18 19.4 Q20 20.9 22 19.4" fill="none" stroke="#e8c893" stroke-width="1.2" stroke-linecap="round"/>
+            <path d="M12.8 32.6 Q13.9 24.4 20 24.4 Q26.1 24.4 27.2 32.6" fill="none" stroke="#e8c893" stroke-width="1.5" stroke-linecap="round"/>
           </svg>
           <span class="brand-txt">
-            <b class="brand-name">彬哥<span class="say">说</span></b>
+            <b class="brand-name">彬哥说</b>
             <span class="brand-tag" data-i18n="brand_tag">AI 编年史</span>
           </span>
         </a>
