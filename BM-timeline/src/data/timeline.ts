@@ -1,6 +1,21 @@
-import type { TrackId, TimelineEvent, Era, Source, Person, SourceKind } from "./timeline-part1";
-export type { TrackId, TimelineEvent, Era, Source, Person, SourceKind };
-export { TRACKS, ERAS, trackLabel } from "./timeline-part1";
-import { EVENTS_PART1 } from "./timeline-part1";
-import { EVENTS_PART2 } from "./timeline-part2";
-export const EVENTS: TimelineEvent[] = [...EVENTS_PART1, ...EVENTS_PART2];
+export type {
+  TrackId,
+  SourceKind,
+  Source,
+  Person,
+  TimelineEvent,
+  Era,
+} from "./types";
+export { TRACKS, ERAS, trackLabel } from "./types";
+import type { TimelineEvent } from "./types";
+import { EVENTS_A } from "./events-a";
+import { EVENTS_B } from "./events-b";
+import { EVENTS_C } from "./events-c";
+import { EVENTS_D } from "./events-d";
+
+export const EVENTS: TimelineEvent[] = [
+  ...EVENTS_A,
+  ...EVENTS_B,
+  ...EVENTS_C,
+  ...EVENTS_D,
+];
