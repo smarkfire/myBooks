@@ -1,0 +1,524 @@
+:root {
+  --paper: #f3eee6;
+  --card: #faf7f2;
+  --ink: #1c1915;
+  --muted: #6b6560;
+  --line: #d9d1c7;
+  --stamp: #9a3b2f;
+  --stamp-soft: #f0e2de;
+  font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  line-height: 1.55;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--paper);
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+a {
+  color: var(--stamp);
+}
+
+.page {
+  min-height: 100vh;
+}
+
+.hero {
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(180deg, #ebe4d8 0%, var(--paper) 100%);
+}
+
+.hero-inner {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 2.5rem 1rem 1.75rem;
+}
+
+@media (min-width: 640px) {
+  .hero-inner {
+    padding: 3rem 1.5rem 2rem;
+  }
+}
+
+.eyebrow {
+  margin: 0;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.hero h1 {
+  margin: 0.35rem 0 0;
+  font-family: "Noto Serif SC", "Songti SC", serif;
+  font-size: clamp(2rem, 5vw, 2.75rem);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+.lead {
+  margin: 0.75rem 0 0;
+  max-width: 36rem;
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+.filters {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  border-bottom: 1px solid var(--line);
+  background: color-mix(in srgb, var(--paper) 92%, transparent);
+  backdrop-filter: blur(10px);
+}
+
+.filters-inner {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 0.75rem 1rem;
+  display: grid;
+  gap: 0.65rem;
+}
+
+@media (min-width: 640px) {
+  .filters-inner {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+
+.search {
+  width: 100%;
+  height: 2.75rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0 1rem;
+  background: var(--card);
+  outline: none;
+}
+
+.search:focus {
+  border-color: var(--stamp);
+}
+
+.chips {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  padding-bottom: 0.15rem;
+}
+
+.chip {
+  height: 2.75rem;
+  flex-shrink: 0;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  padding: 0 1rem;
+  font-size: 0.875rem;
+  transition: transform 0.15s ease;
+}
+
+.chip:active {
+  transform: scale(0.96);
+}
+
+.chip.active {
+  border-color: var(--stamp);
+  background: var(--stamp);
+  color: var(--paper);
+}
+
+.meta {
+  margin: 0;
+  font-size: 0.75rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.era-nav {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 1rem 1rem 0;
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+}
+
+@media (min-width: 640px) {
+  .era-nav {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+    flex-wrap: wrap;
+  }
+}
+
+.era-link {
+  flex-shrink: 0;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.45rem 0.75rem;
+  font-size: 0.875rem;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.era-link:hover {
+  border-color: var(--stamp);
+  color: var(--ink);
+}
+
+.main {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 1.25rem 1rem 3rem;
+}
+
+@media (min-width: 640px) {
+  .main {
+    padding: 1.75rem 1.5rem 4rem;
+  }
+}
+
+.era-block {
+  margin-bottom: 2.5rem;
+  scroll-margin-top: 8rem;
+}
+
+.era-head {
+  margin-bottom: 1rem;
+}
+
+@media (min-width: 640px) {
+  .era-head {
+    padding-left: 5rem;
+  }
+}
+
+.era-head h2 {
+  margin: 0;
+  font-family: "Noto Serif SC", "Songti SC", serif;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.era-blurb {
+  margin: 0.35rem 0 0;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.era-blurb .sep {
+  padding: 0 0.5rem;
+  color: var(--line);
+}
+
+.event-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.event {
+  display: flex;
+  gap: 0.75rem;
+  scroll-margin-top: 8rem;
+}
+
+@media (min-width: 640px) {
+  .event {
+    gap: 1rem;
+  }
+}
+
+.year {
+  width: 3rem;
+  flex-shrink: 0;
+  padding-top: 0.75rem;
+  text-align: right;
+  font-family: "Noto Serif SC", serif;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (min-width: 640px) {
+  .year {
+    width: 4rem;
+  }
+}
+
+.rail {
+  position: relative;
+  width: 1rem;
+  flex-shrink: 0;
+  display: flex;
+  justify-content: center;
+}
+
+.rail::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 1px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--line);
+}
+
+.dot {
+  position: relative;
+  margin-top: 1rem;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 999px;
+  border: 2px solid var(--stamp);
+  background: var(--paper);
+}
+
+.dot.open {
+  background: var(--stamp);
+}
+
+.event-body {
+  min-width: 0;
+  flex: 1;
+  padding-bottom: 1.5rem;
+}
+
+.card {
+  width: 100%;
+  text-align: left;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--card);
+  padding: 0.85rem 1rem;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+@media (min-width: 640px) {
+  .card {
+    padding: 1rem 1.25rem;
+  }
+}
+
+.card:hover {
+  border-color: var(--stamp);
+}
+
+.card:active {
+  transform: scale(0.98);
+}
+
+.card.open {
+  border-color: var(--stamp);
+  background: var(--stamp-soft);
+}
+
+.card-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.date-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--stamp);
+}
+
+.track-tag {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper);
+  padding: 0.1rem 0.45rem;
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+
+.card-title {
+  display: block;
+  margin-top: 0.3rem;
+  font-family: "Noto Serif SC", serif;
+  font-size: 1.125rem;
+}
+
+.card-summary {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.card-problem {
+  display: block;
+  margin-top: 0.45rem;
+  font-size: 0.875rem;
+}
+
+.card-problem .label {
+  color: var(--stamp);
+}
+
+.bubble {
+  position: relative;
+  margin-top: 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: #fffdf9;
+  padding: 1rem 1.1rem 1.1rem;
+  animation: bubble-in 0.2s ease;
+}
+
+.bubble::before {
+  content: "";
+  position: absolute;
+  top: -7px;
+  left: 1.5rem;
+  width: 12px;
+  height: 12px;
+  background: #fffdf9;
+  border-left: 1px solid var(--line);
+  border-top: 1px solid var(--line);
+  transform: rotate(45deg);
+}
+
+@keyframes bubble-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bubble {
+    animation: none;
+  }
+  .chip,
+  .card {
+    transition: none;
+  }
+}
+
+.bubble-section {
+  margin-top: 0.85rem;
+}
+
+.bubble-section:first-child {
+  margin-top: 0;
+}
+
+.bubble-section h3 {
+  margin: 0 0 0.3rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--stamp);
+  letter-spacing: 0.04em;
+}
+
+.bubble-section p,
+.bubble-section li {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--ink);
+}
+
+.bubble-section ul {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+.bubble-section li + li {
+  margin-top: 0.25rem;
+}
+
+.people {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.person {
+  border: 1px solid var(--line);
+  border-radius: 0.6rem;
+  background: var(--paper);
+  padding: 0.35rem 0.55rem;
+  font-size: 0.8rem;
+}
+
+.person strong {
+  font-weight: 600;
+}
+
+.person span {
+  color: var(--muted);
+}
+
+.sources a {
+  word-break: break-all;
+}
+
+.bubble-actions {
+  margin-top: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.ghost {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper);
+  padding: 0.4rem 0.8rem;
+  font-size: 0.8rem;
+}
+
+.ghost:hover {
+  border-color: var(--stamp);
+}
+
+.empty {
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--card);
+  padding: 2rem 1rem;
+  text-align: center;
+  color: var(--muted);
+}
+
+.footer {
+  margin-top: 1rem;
+  border-top: 1px solid var(--line);
+  padding: 2rem 0 0;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+@media (min-width: 640px) {
+  .footer {
+    padding-left: 5rem;
+  }
+}
+
+.footer p + p {
+  margin-top: 0.75rem;
+}
